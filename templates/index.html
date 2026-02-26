@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Mis Hábitos</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+<div class="container">
+
+    <h1>Mis Hábitos</h1>
+    <p class="subtitle">Construye constancia día a día 🌿</p>
+
+    <div class="stats">
+        <span>Total: {{ total }}</span>
+        <span>✅ {{ completed }}</span>
+        <span>❌ {{ pending }}</span>
+    </div>
+
+    <p class="filters">
+        <a href="/?filter=all">Todos</a> |
+        <a href="/?filter=pending">Pendientes</a> |
+        <a href="/?filter=completed">Completados</a>
+    </p>
+
+    <form action="/add" method="POST" class="add-form">
+        <input type="text" name="name" placeholder="Nuevo hábito..." required>
+        <button type="submit">Agregar</button>
+    </form>
+
+    {% if habits %}
+        <ul style="list-style: none; padding: 0;">
+            {% for habit in habits %}
+                <li class="habit-item {% if habit.completed %}completed-card{% endif %}">
+
+                    <div class="habit-top">
+                        <span class="{% if habit.completed %}completed{% endif %}">
+                            {{ habit.name }}
+                        </span>
+
+                        {% if habit.completed %}
+                            ✅
+                        {% else %}
+                            ❌
+                        {% endif %}
+                    </div>
+
+                    <div class="actions">
+                        <form action="/toggle/{{ habit.id }}" method="POST">
+                            <button type="submit">Cambiar</button>
+                        </form>
+
+                        <form action="/edit/{{ habit.id }}" method="GET">
+                            <button type="submit">Editar</button>
+                        </form>
+
+                        <form action="/delete/{{ habit.id }}" method="POST">
+                            <button type="submit" class="delete-btn">Eliminar</button>
+                        </form>
+                    </div>
+
+                </li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p>No hay hábitos todavía.</p>
+    {% endif %}
+
+</div>
+</body>
+</html>
